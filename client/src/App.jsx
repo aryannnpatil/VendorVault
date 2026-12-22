@@ -8,6 +8,8 @@ import LoginPage from './features/auth/LoginPage.jsx'
 import UserManagementPage from './features/users/UserManagementPage.jsx'
 import VendorsPage from './features/vendors/VendorsPage.jsx'
 import VendorDetailsPage from './features/vendors/VendorDetailsPage.jsx'
+import PurchaseOrdersPage from './features/purchaseOrders/PurchaseOrdersPage.jsx'
+import PurchaseOrderDetailsPage from './features/purchaseOrders/PurchaseOrderDetailsPage.jsx'
 
 function App() {
   const { user } = useAuth()
@@ -28,10 +30,8 @@ function App() {
         <Route index element={<DashboardPage />} />
         <Route path="vendors" element={<VendorsPage />} />
         <Route path="vendors/:id" element={<VendorDetailsPage />} />
-        <Route
-          path="purchase-orders"
-          element={<FeaturePlaceholder title="Purchase orders" />}
-        />
+        <Route path="purchase-orders" element={<PurchaseOrdersPage />} />
+        <Route path="purchase-orders/:id" element={<PurchaseOrderDetailsPage />} />
         <Route
           path="invoices"
           element={<FeaturePlaceholder title="Invoices" />}

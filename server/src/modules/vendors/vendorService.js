@@ -68,11 +68,13 @@ async function updateVendor(id, changes) {
 }
 
 async function updateVendorStatus(id, status) {
-  const vendor = await Vendor.findById(id)
+  const vendor = await Vendor.findOneAndUpdate(
+    { _id: id },
+    { $set: { status } },
+    { returnDocument: 'after', runValidators: true },
+  )
   if (!vendor) throw createHttpError(404, 'Vendor not found')
 
-  vendor.status = status
-  await vendor.save()
   return toVendorResponse(vendor)
 }
 

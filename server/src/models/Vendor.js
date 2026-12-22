@@ -37,6 +37,10 @@ const vendorSchema = new mongoose.Schema(
     paymentTermsDays: { type: Number, required: true, min: 0, max: 365, validate: Number.isInteger },
     notes: { type: String, trim: true, maxlength: 2000, default: '' },
     status: { type: String, enum: ['active', 'inactive'], default: 'active', index: true },
+    purchaseOrderWriteToken: {
+      type: mongoose.Schema.Types.ObjectId,
+      select: false,
+    },
   },
   { timestamps: true },
 )

@@ -4,6 +4,8 @@ const mongoose = require('mongoose')
 const bcrypt = require('bcryptjs')
 const { User } = require('../src/models/User')
 const Vendor = require('../src/models/Vendor')
+const { PurchaseOrder } = require('../src/models/PurchaseOrder')
+const PurchaseOrderCounter = require('../src/models/PurchaseOrderCounter')
 
 dotenv.config({ path: path.resolve(__dirname, '../.env') })
 
@@ -40,6 +42,8 @@ async function connectTestDatabase() {
 }
 
 async function resetTestData() {
+  await PurchaseOrder.deleteMany({})
+  await PurchaseOrderCounter.deleteMany({})
   await Vendor.deleteMany({})
   await User.deleteMany({})
   const users = [
