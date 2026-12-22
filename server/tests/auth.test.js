@@ -1,14 +1,14 @@
 const { after, before, beforeEach, describe, it } = require('node:test')
 const assert = require('node:assert/strict')
 const request = require('supertest')
-const { connectTestDatabase, disconnectTestDatabase, resetUsers } = require('./testDatabase')
+const { connectTestDatabase, disconnectTestDatabase, resetTestData } = require('./testDatabase')
 const app = require('../src/app')
 
 const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173'
 
 before(connectTestDatabase)
 after(disconnectTestDatabase)
-beforeEach(resetUsers)
+beforeEach(resetTestData)
 
 describe('authentication endpoints', () => {
   it('logs in with valid credentials and sets a secure HttpOnly cookie', async () => {

@@ -3,6 +3,7 @@ const dotenv = require('dotenv')
 const mongoose = require('mongoose')
 const bcrypt = require('bcryptjs')
 const { User } = require('../src/models/User')
+const Vendor = require('../src/models/Vendor')
 
 dotenv.config({ path: path.resolve(__dirname, '../.env') })
 
@@ -38,7 +39,8 @@ async function connectTestDatabase() {
   await mongoose.connect(process.env.MONGODB_TEST_URI)
 }
 
-async function resetUsers() {
+async function resetTestData() {
+  await Vendor.deleteMany({})
   await User.deleteMany({})
   const users = [
     { name: 'Test Admin', email: 'admin@example.test', role: 'admin', isActive: true },
@@ -64,4 +66,4 @@ async function disconnectTestDatabase() {
   await mongoose.disconnect()
 }
 
-module.exports = { connectTestDatabase, disconnectTestDatabase, resetUsers }
+module.exports = { connectTestDatabase, disconnectTestDatabase, resetTestData }

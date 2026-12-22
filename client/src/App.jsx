@@ -6,6 +6,8 @@ import FeaturePlaceholder from './app/FeaturePlaceholder.jsx'
 import DashboardPage from './features/dashboard/DashboardPage.jsx'
 import LoginPage from './features/auth/LoginPage.jsx'
 import UserManagementPage from './features/users/UserManagementPage.jsx'
+import VendorsPage from './features/vendors/VendorsPage.jsx'
+import VendorDetailsPage from './features/vendors/VendorDetailsPage.jsx'
 
 function App() {
   const { user } = useAuth()
@@ -24,10 +26,8 @@ function App() {
         }
       >
         <Route index element={<DashboardPage />} />
-        <Route
-          path="vendors"
-          element={<FeaturePlaceholder title="Vendors" />}
-        />
+        <Route path="vendors" element={<VendorsPage />} />
+        <Route path="vendors/:id" element={<VendorDetailsPage />} />
         <Route
           path="purchase-orders"
           element={<FeaturePlaceholder title="Purchase orders" />}
