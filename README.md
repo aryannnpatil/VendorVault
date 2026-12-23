@@ -251,10 +251,18 @@ Local addresses:
 The health endpoint returns the API status and database connection status. Once the bootstrap script reports successful creation, sign in at the frontend URL using the admin email and password configured locally for bootstrap.
 
 ## Screenshots and Demo
+Landing Page
+<img width="1912" height="912" alt="image" src="https://github.com/user-attachments/assets/9e9cb00c-2ad5-48b7-9cf9-fe37f6a1fd6e" />
 
-No application screenshots or hosted demo URL are included in this repository at this time. The existing `client/src/assets/hero.png` is an application asset, not a screenshot of the running interface.
+Add a vendor
+<img width="1900" height="900" alt="image" src="https://github.com/user-attachments/assets/a2b6205d-14de-4e48-9d2a-6df63c0d1aca" />
 
-To add screenshots later, capture genuine screens from a locally running application, place the image files in a repository folder such as `docs/screenshots/`, and embed them here with relative links. Do not include real vendor data, account details, browser tokens, or other sensitive information in screenshots.
+User Management
+<img width="1917" height="958" alt="image" src="https://github.com/user-attachments/assets/b09442b5-a981-47ef-a49e-a76385c8ca83" />
+
+Purchase orders
+<img width="1917" height="911" alt="image" src="https://github.com/user-attachments/assets/6ec7588d-bb08-4121-8352-b4044a48a07a" />
+
 
 ## AI Development Experience: Code0
 
